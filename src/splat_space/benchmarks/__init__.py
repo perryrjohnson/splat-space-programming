@@ -1,0 +1,61 @@
+"""Seeded 2DGS benchmark scenes, deterministic defect injectors, and non-LLM baselines."""
+
+from splat_space.benchmarks.baselines import (
+    BaselineResult,
+    baseline_aspect_ratio_prune,
+    baseline_combined_heuristic,
+    baseline_delete_first_k_pct,
+    baseline_importance_compress,
+    baseline_knn_color_outlier_prune,
+    baseline_knn_color_repair,
+    baseline_noop,
+    baseline_opacity_prune,
+    baseline_oracle_defect_removal,
+    baseline_scale_outlier_prune,
+    run_all_repair_baselines,
+)
+from splat_space.benchmarks.defects import (
+    CorruptedBenchmark,
+    apply_gauge_symmetry_transform,
+    inject_clean_control,
+    inject_color_smear,
+    inject_floaters,
+    inject_glare_needles,
+    inject_in_distribution_floaters,
+    inject_mixed_artifacts,
+    inject_semantic_intruder,
+)
+from splat_space.benchmarks.scenes import (
+    SCENE_NAMES,
+    TargetSceneSpec,
+    build_all_target_scenes,
+    build_target_scene,
+)
+
+__all__ = [
+    "SCENE_NAMES",
+    "BaselineResult",
+    "CorruptedBenchmark",
+    "TargetSceneSpec",
+    "apply_gauge_symmetry_transform",
+    "baseline_aspect_ratio_prune",
+    "baseline_combined_heuristic",
+    "baseline_delete_first_k_pct",
+    "baseline_importance_compress",
+    "baseline_knn_color_outlier_prune",
+    "baseline_knn_color_repair",
+    "baseline_noop",
+    "baseline_opacity_prune",
+    "baseline_oracle_defect_removal",
+    "baseline_scale_outlier_prune",
+    "build_all_target_scenes",
+    "build_target_scene",
+    "inject_clean_control",
+    "inject_color_smear",
+    "inject_floaters",
+    "inject_glare_needles",
+    "inject_in_distribution_floaters",
+    "inject_mixed_artifacts",
+    "inject_semantic_intruder",
+    "run_all_repair_baselines",
+]

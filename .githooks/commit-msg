@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Enforce commit message style: "type(scope)?: short lowercase summary", <= 7 words, no agent attribution.
+set -euo pipefail
+
+msg_file="$1"
+subject=$(grep -v '^#' "$msg_file" | head -n 1)
+
+# Let git's own generated messages through.
+if [[ "$subject" =~ ^(Merge|Revert\ \"|fixup!|squash!|amend!) ]]; then
+  exit 0
+fi
+
+types="feat|fix|perf|refactor|docs|test|chore|hotfix|style|build|ci|revert"
+fail() {
+  echo "commit-msg: $1" >&2
+  echo "  got:      $subject" >&2
+  echo "  expected: <type>[(scope)]: <summary>  types: ${types//|/, }" >&2
+  echo "  e.g.      feat(sandbox): enforce render budget and policy" >&2
+  exit 1
+}
+
+if ! [[ "$subject" =~ ^($types)(\([a-z0-9-]+\))?!?:\ (.+)$ ]]; then
+  fail "missing or unknown type prefix"
+fi
+summary="${BASH_REMATCH[3]}"
+
+[[ "$summary" =~ ^[a-z0-9] ]] || fail "summary should start lowercase"
+[[ "$summary" =~ \.$ ]] && fail "no trailing period"
+words=$(wc -w <<<"$summary" | tr -d ' ')
+(( words <= 7 )) || fail "summary is $words words; keep it to 7 or fewer"
+
+if grep -qiE '^(co-authored-by:.*(claude|anthropic|gemini|copilot|cursor|noreply@anthropic)|.*generated with .*(claude|gemini|copilot|cursor))' "$msg_file"; then
+  fail "remove coding-agent attribution"
+fi

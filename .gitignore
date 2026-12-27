@@ -1,0 +1,32 @@
+# Large data, generated datasets, and experiment run logs
+/data/
+/outputs/
+*.ply
+*.npz
+*.npy
+*.splat
+*.splat16
+
+# Python & tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+dist/
+*.egg-info/
+
+# Local notes & agent config
+CLAUDE.md
+PLAN.md
+.claude/
+
+# Secrets & OS
+.env
+.env.*
+!.env.example
+.DS_Store

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Splat-Space Programming: Can Coding Agents Read and Edit Raw Gaussian Splats?"
+message: "If you use this benchmark, sandbox, or dataset builders in your research, please cite this work."
+type: software
+authors:
+  - given-names: Perry
+    family-names: Johnson
+license: MIT
+year: 2026
+url: "https://perryrjohnson.com/splat-space-programming/"
+repository-code: "https://github.com/perryrjohnson/splat-space-programming"
+version: "0.1.0"
+keywords:
+  - gaussian-splatting
+  - 3dgs
+  - llm-agents
+  - benchmark
+  - spatial-reasoning
